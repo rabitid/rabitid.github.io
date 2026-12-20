@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1E6B45">
 <title>RABit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RABit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="RABit adalah aplikasi HP untuk menyusun Rencana Anggaran Biaya (RAB). Staf membuat RAB dalam tiga langkah: info kegiatan, pilih barang dan jasa dari katalog, lalu periksa dan ajukan. Finance memeriksa, direktur menyetujui, dan dokumen PDF A4 berkop surat bisa diunduh. Tampilan hijau dengan kartu sisa dana, menu bergambar, dan tombol tambah di tengah menu bawah.">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -383,7 +390,7 @@ const RN={staf:'Staf',finance:'Finance',direktur:'Direktur'};
 const UNITS={meter:'meter',m:'meter',mtr:'meter',buah:'buah',bh:'buah',pcs:'buah',unit:'unit',set:'set',roll:'roll',batang:'batang',btg:'batang',lembar:'lembar',lbr:'lembar',kg:'kg',liter:'liter',ltr:'liter',hari:'hari',orang:'orang',oh:'OH',ls:'ls',paket:'paket',titik:'titik',dus:'dus',pasang:'pasang',psg:'pasang',sak:'sak',zak:'sak'};
 const sv=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const IC={back:sv('<path d="M19 12H5M11 18l-6-6 6-6"/>'),close:sv('<path d="M18 6 6 18M6 6l12 12"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),dl:sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),doc:sv('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),ok:sv('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),warn:sv('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'),err:sv('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'),edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'),home:sv('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),list:sv('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'),book:sv('<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>'),cart:sv('<path d="M4 4h2l2 11h10l2-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>'),right:sv('<path d="m9 6 6 6-6 6"/>'),info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'),gear:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'),team:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.7.8 2.9 2.5 3.5 5.2"/>'),wallet:sv('<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 13.5h.01"/>'),copy:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),cam:sv('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),clip:sv('<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>'),redo:sv('<path d="M4 12a8 8 0 1 0 2.3-5.6L4 9"/><path d="M4 4v5h5"/>'),check:sv('<path d="m5 12 5 5 9-10"/>'),folder:sv('<path d="M3 6h6l2 2h10v11H3z"/>'),bank:sv('<path d="M3 10h18L12 4z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>'),chart:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),box:sv('<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'),bell:sv('<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),pen:sv('<path d="M3 16c3-1 4-6 7-6s1 5 4 5 3-3 4-3 2 1 3 1"/><path d="M3 20h18"/>'),send:sv('<path d="M4 12 20 4l-6 16-3-7z"/>'),receipt:sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>')};
-IC.key=sv('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l2.5 2.5M18.5 4.5 21 7"/>');IC.sync=sv('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>');
+IC.key=sv('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l2.5 2.5M18.5 4.5 21 7"/>');IC.sync=sv('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>');IC.phone=sv('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/>');
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1054,6 +1061,7 @@ const FAQ=[
  ['Siapa yang dapat mengubah RAB?','Semua anggota proyek, selama RAB masih berstatus draf atau perlu revisi. Finance dan direktur dapat mengoreksi rincian saat RAB berada di tahap mereka.'],
  ['Kapan RAB cukup disetujui finance?','Jika totalnya tidak melebihi batas persetujuan yang diatur direktur di menu Proyek. Di atas batas tersebut, RAB wajib disetujui direktur.'],
  ['Bagaimana cara mengunduh dokumen RAB?','Buka detail RAB, tekan Lihat dokumen PDF, lalu tekan Unduh PDF. Rekap seluruh proyek tersedia di menu Rekap untuk finance dan direktur.'],
+ ...(ONLINE?[['Bagaimana memasang RABit di HP?','Di Android, buka RABit di Chrome lalu tekan Pasang RABit di HP di halaman masuk, atau buka Setelan lalu Pasang aplikasi di HP. Di iPhone, buka RABit di Safari, tekan tombol Bagikan, lalu pilih Tambahkan ke Layar Utama. Setelah terpasang, RABit dibuka dari ikonnya seperti aplikasi lain.']]:[]),
  ['Di mana data disimpan?',ONLINE?'Di database online perusahaan Anda. Setiap perubahan langsung terkirim dan muncul di HP anggota tim lain. Saat tidak ada sinyal, perubahan disimpan dulu di HP lalu dikirim otomatis begitu online.':'Pada mode demo, data tersimpan di perangkat ini saja. Agar tim dapat bekerja dari perangkat masing-masing, aplikasi perlu dihubungkan ke database online lewat file config.js.']
 ];
 V.guide=()=>{const rl=R(),tab=ui.gtab||rl,g=GD[tab]||GD.alur;
@@ -1099,7 +1107,7 @@ V.set=()=>{const w=who(),adm=R()==='direktur',mp=R()==='staf'?projsOf(w.id):[];
  ${R()==='staf'?`<div class="cb" style="border-top:1px solid var(--line)"><span class="sub">Proyek yang dapat Anda akses</span><div class="tags">${mp.map(p=>`<span>${esc(p.nama)}</span>`).join('')||'<span class="sub">Belum ada. Minta direktur menambahkan Anda.</span>'}</div></div>`:''}</div>
  ${adm?`<div class="sh"><h2>Perusahaan</h2></div><div class="card">${mi('nav','proj',IC.folder,'Proyek dan anggaran','Pagu dan anggota tiap proyek, PPN')}${mi('nav','tim',IC.team,'Tim','Tambah akun staf dan finance')}${mi('nav','kop',IC.doc,'Kop surat','Logo, nama, alamat di dokumen PDF')}</div>`
  :`<div class="al a-in">${IC.info}<div>Proyek, tim, kop surat, dan pagu anggaran hanya bisa diatur oleh direktur.</div></div>`}
- <div class="sh"><h2>Lainnya</h2></div><div class="card">${R()!=='staf'?mi('nav','rekap',IC.chart,'Rekap anggaran','Ringkasan per proyek, unduh PDF atau Excel'):''}${mi('nav','kat',IC.book,'Katalog',canKat()?'Ubah harga barang, jasa, dan paket':'Lihat harga dan paket pekerjaan')}${mi('nav','ttd',IC.pen,'Tanda tangan saya',isImg(w.ttd)?'Sudah diatur':'Belum diatur, muncul di dokumen PDF')}${mi('guide','',IC.help,'Panduan','Langkah kerja per peran dan tanya jawab')}${ONLINE?mi('pwd','',IC.key,'Ganti kata sandi','Kata sandi untuk masuk ke RABit')+mi('sync','',IC.sync,'Perbarui data','Ambil perubahan terbaru dari server'):''}${S.hint[w.id]?mi('hintOn','',IC.info,'Tampilkan petunjuk lagi','Kotak petunjuk di Beranda'):''}</div>
+ <div class="sh"><h2>Lainnya</h2></div><div class="card">${R()!=='staf'?mi('nav','rekap',IC.chart,'Rekap anggaran','Ringkasan per proyek, unduh PDF atau Excel'):''}${mi('nav','kat',IC.book,'Katalog',canKat()?'Ubah harga barang, jasa, dan paket':'Lihat harga dan paket pekerjaan')}${mi('nav','ttd',IC.pen,'Tanda tangan saya',isImg(w.ttd)?'Sudah diatur':'Belum diatur, muncul di dokumen PDF')}${mi('guide','',IC.help,'Panduan','Langkah kerja per peran dan tanya jawab')}${canPasang()?mi('pasang','',IC.phone,mobile()?'Pasang aplikasi di HP':'Pasang aplikasi di komputer',mobile()?'Buka RABit dari layar utama, seperti aplikasi lain':'Buka RABit di jendela sendiri'):''}${ONLINE?mi('pwd','',IC.key,'Ganti kata sandi','Kata sandi untuk masuk ke RABit')+mi('sync','',IC.sync,'Perbarui data','Ambil perubahan terbaru dari server'):''}${S.hint[w.id]?mi('hintOn','',IC.info,'Tampilkan petunjuk lagi','Kotak petunjuk di Beranda'):''}</div>
  <button class="btn bx bw" data-act="logout" style="margin-top:8px">Keluar</button>
  ${adm&&!ONLINE?`<button class="btn bw" style="color:var(--mut);margin-top:6px;font-weight:600" data-act="reset">Kembalikan ke data contoh</button>`:''}
  <p class="note" style="text-align:center">${ONLINE?'Data tersimpan online dan otomatis diperbarui di HP semua anggota tim.':`Mode demo: data dan akun tersimpan di HP ini saja${mem?' dan hilang saat halaman ditutup':''}.`}</p>
@@ -1133,6 +1141,7 @@ V.login=()=>{const ord=['staf','finance','direktur'],demo=S.users.slice().sort((
  ${ONLINE?'<p class="sub" style="text-align:center;margin-top:12px">Lupa kata sandi? Minta direktur menggantinya di menu Tim.</p>':''}
  <p class="sub" style="text-align:center;margin-top:18px">Pemilik atau direktur perusahaan?</p>
  <button class="btn bg bw" data-act="nav" data-v="reg" style="margin-top:8px">Daftarkan perusahaan baru</button>
+ <div id="inst">${instHTML()}</div>
  ${ONLINE?'':`<details class="card demo" style="margin-top:20px"><summary>Akun contoh untuk uji coba</summary><div style="padding:0 16px">${demo.map(u=>`<button class="kr" data-act="demo" data-id="${esc(u.id)}"><div class="lr" style="flex-wrap:nowrap"><div class="av" style="width:38px;height:38px;font-size:13px">${esc(ini(u.nama))}</div><div><b>${RN[u.role]}${u.role==='staf'&&projsOf(u.id)[0]?' · '+esc(projsOf(u.id)[0].nama.split(' – ')[0]):''}</b><span class="sub">${esc(u.nama)} · ${esc(u.email)}</span></div></div>${IC.right}</button>`).join('')}</div></details><p class="note" style="text-align:center">Mode demo: data tersimpan di HP ini saja. Isi file config.js untuk memakai database online.</p>`}
  </div>`};
 
@@ -1209,6 +1218,10 @@ function sheetHTML(){const x=ui.sheet;if(!x)return '';let body;
   <div class="l1" style="margin-top:14px"><span>Harga per ${esc(d.sat||'paket')}</span><b class="amt" id="pk-tot">${rp(pkTot(d))}</b></div>
   <div class="row">${ro?'<button class="btn bp" data-act="sclose">Tutup</button>':`${x.id!=='new'?'<button class="btn bx" data-act="pkdel">Hapus</button>':'<button class="btn bo" data-act="sclose">Batal</button>'}<button class="btn bp" data-act="pksave">Simpan</button>`}</div>`}
  else if(x.t==='pwd'){body=`<h2 id="sht">Ganti kata sandi</h2><p class="d">Kata sandi baru dipakai saat masuk berikutnya di semua perangkat.</p><div class="fld"><label class="f" for="pw-1">Kata sandi baru</label><input class="in2" id="pw-1" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter"></div><div class="fld"><label class="f" for="pw-2">Ulangi kata sandi baru</label><input class="in2" id="pw-2" type="password" autocomplete="new-password"></div><div class="row"><button class="btn bo" data-act="sclose">Batal</button><button class="btn bp" data-act="pwdsave">Simpan</button></div>`}
+ else if(x.t==='pasang'){const host=esc(location.host),st=a=>`<ol class="gd">${a.map(([b,d],i)=>`<li><i>${i+1}</i><div><b>${b}</b>${d?`<span>${d}</span>`:''}</div></li>`).join('')}</ol>`;
+  const and=`<div class="gl" style="padding:16px 0 10px">Android</div>${st([[`Buka ${host} di Chrome`,''],['Tekan menu ⋮ (titik tiga)',''],['Pilih Instal aplikasi','Jika tidak ada, pilih Tambahkan ke layar utama. Lalu tekan Instal.']])}`;
+  const ios=`<div class="gl" style="padding:16px 0 10px">iPhone dan iPad</div>${st([[`Buka ${host} di Safari`,''],['Tekan tombol Bagikan','Ikon kotak dengan panah ke atas. Di iOS terbaru, buka dulu menu ⋯ di samping alamat.'],['Pilih Tambahkan ke Layar Utama','Lalu tekan Tambah. Setelah itu, masuk sekali lagi di aplikasi yang baru terpasang.']])}`;
+  body=`<h2 id="sht">Pasang RABit di HP</h2><p class="d">RABit bisa dipasang di layar utama dan dibuka seperti aplikasi lain, tanpa Play Store. Pembaruan masuk otomatis.</p>${iosDev()?ios+and:and+ios}<div class="row"><button class="btn bp" data-act="sclose">Mengerti</button></div>`}
  else if(x.t==='img'){const a=lampSrc().find(i=>i.id===x.id);if(!a)return '';
   body=`<h2 id="sht">Lampiran</h2><div class="kopv" style="margin-top:12px"><img ${isrc(a.src)} alt="Lampiran" style="max-height:60vh"></div>
   <div class="row">${ui.view==='edit'?'<button class="btn bx" data-act="ldel">Hapus</button>':''}<button class="btn bp" data-act="sclose">Tutup</button></div>`}
@@ -1233,7 +1246,7 @@ function render(){pendingRender=false;const PRE=['login','reg','boot','nocomp'];
  $('nav').style.display=top?'':'none';if(top)$('navin').innerHTML=navHTML();
  if(ui.view==='prev')fitA4();
  if(ui.sheet){const f=$(ui.sheet.focus||'')||document.querySelector('.sheet input:not([type=file]),.sheet textarea,.sheet .btn');f&&f.focus()}
- snap()}
+ snap();bkSync()}
 function go(v){if(v!==ui.view)ui.q='';if(['home','list','kat','set'].includes(v))ui.top=v;ui.view=v;ui.sheet=null;render();scrollTo(0,0)}
 const a4ro=new ResizeObserver(()=>fitA4());
 function fitA4(){const w=$('a4w');if(!w)return;const a=w.firstElementChild,sc=w.clientWidth/794;a.style.transform=`scale(${sc})`;w.style.height=a.offsetHeight*sc+'px';a4ro.observe(w)}
@@ -1420,6 +1433,43 @@ Object.assign(A,{
  reload:()=>location.reload(),
  regco:()=>{const b=document.querySelector('#cf button[type=submit]'),pt=$('c-pt').value.trim(),n=$('c-n').value.trim(),j=$('c-j').value.trim();if(!pt||!n){toast('Isi nama perusahaan dan nama Anda');return}withBusy(b,()=>createCompany(pt,n,j))}
 });
+
+// ---- Pasang sebagai aplikasi ----
+const webOK=/^https?:$/.test(location.protocol)&&(()=>{try{return window.top===window}catch(e){return false}})();
+let instEvt=null,instDone=false;
+const standalone=()=>{try{return ['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true}catch(e){return false}};
+const iosDev=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const mobile=()=>iosDev()||/Android|Mobile/i.test(navigator.userAgent);
+const canPasang=()=>webOK&&!instDone&&!standalone();
+const instHTML=()=>canPasang()&&(instEvt||iosDev())?`<div class="card" style="margin-top:20px">${mi('pasang','',IC.phone,mobile()?'Pasang RABit di HP':'Pasang RABit di komputer',mobile()?'Buka langsung dari layar utama, seperti aplikasi':'Buka di jendela sendiri, tanpa membuka browser dulu')}</div>`:'';
+function instFill(){const el=$('inst');if(el)el.innerHTML=instHTML()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instFill()});
+addEventListener('appinstalled',()=>{instEvt=null;instDone=true;instFill();if(ui.view==='set'&&!ui.sheet)rer();toast('RABit sudah terpasang. Buka dari ikonnya di layar utama.')});
+A.pasang=async()=>{const e=instEvt;
+ if(e){instEvt=null;instFill();try{await e.prompt();await e.userChoice;return}catch(err){}}
+ ui.sheet={t:'pasang'};rer()};
+if(webOK&&'serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+
+// ---- Tombol kembali di HP ----
+// Satu entri riwayat dipasang saat ada yang bisa ditutup atau dikembalikan, sehingga tombol/gestur kembali
+// di HP menutup lembar atau mundur satu layar, bukan langsung keluar dari aplikasi.
+const HIST=webOK&&typeof history!=='undefined'&&!!history.pushState;
+if(HIST)try{history.scrollRestoration='manual'}catch(e){}
+let bkSkip=0;
+const onTrap=()=>{try{return !!(history.state&&history.state.rabit===1)}catch(e){return false}};
+const bkBtn=()=>document.querySelector('header.bar .ib[aria-label="Kembali"],header.bar .ib[aria-label="Tutup"]');
+const canBack=()=>!!ui.sheet||ui.view==='welcome'||!!bkBtn()||(!!who().id&&['list','kat','set'].includes(ui.view));
+function bkSync(){if(!HIST)return;try{const need=canBack(),t=onTrap();
+ if(need&&!t)history.pushState({rabit:1},'');
+ else if(!need&&t&&!bkSkip){bkSkip++;history.back()}}catch(e){}}
+function doBack(){
+ if(ui.sheet){(ui.sheet.t==='item'&&ui.sheet.isNew?A.icancel:A.sclose)();return true}
+ if(ui.view==='welcome'){A.obdone();return true}
+ if(ui.view==='edit'&&ui.step>1){A.prevstep();return true}
+ const b=bkBtn();if(b&&A[b.dataset.act]){A[b.dataset.act](b);return true}
+ if(who().id&&['list','kat','set'].includes(ui.view)){go('home');return true}
+ return false}
+addEventListener('popstate',()=>{if(!HIST)return;if(bkSkip){bkSkip--;bkSync();return}if(onTrap())return;if(!doBack())bkSync()});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act]&&!b.disabled){e.preventDefault();A[b.dataset.act](b)}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='lf')A.login();if(e.target.id==='rf')A.register();if(e.target.id==='cf')A.regco()});

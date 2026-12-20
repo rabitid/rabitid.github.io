@@ -13,6 +13,9 @@ Database memakai proyek Supabase `rabit` (organisasi RABit, region Singapura). L
 | `index.html` | Aplikasi RABit |
 | `config.js` | Alamat dan kunci Supabase, diisi di langkah 5 |
 | `supabase.sql` | Script database, dijalankan sekali di Supabase |
+| `manifest.webmanifest` | Nama, warna, dan ikon saat RABit dipasang di HP |
+| `sw.js` | Membuat RABit tetap bisa dibuka saat sinyal hilang |
+| `icon-*.png`, `apple-touch-icon.png`, `favicon.png` | Ikon aplikasi |
 | `README.md` | Panduan ini |
 
 Selama `config.js` masih kosong, RABit berjalan dalam mode demo dan data hanya tersimpan di HP.
@@ -24,7 +27,7 @@ Semua langkah bisa dilakukan dari HP lewat browser. Waktu yang dibutuhkan sekita
 ### 1. Unggah ke GitHub Pages
 
 1. Buat repository baru di GitHub, misalnya `rabit`, dengan pilihan **Public**.
-2. Tekan **Add file → Upload files**, lalu unggah keempat file di atas. Tekan **Commit changes**.
+2. Tekan **Add file → Upload files**, lalu unggah semua file di atas. Tekan **Commit changes**.
 3. Buka **Settings → Pages**. Pada **Source** pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
 4. Tunggu 1–2 menit. Alamat aplikasi muncul di halaman yang sama, misalnya `https://namaanda.github.io/rabit/`.
 
@@ -73,7 +76,16 @@ Publishable key memang dirancang untuk dipasang di aplikasi. Jangan pernah memak
 1. Buka alamat aplikasi, tekan **Daftarkan perusahaan baru**. Akun pertama otomatis menjadi direktur.
 2. Tambahkan finance dan staf di **Setelan → Tim**. Berikan email dan kata sandinya kepada masing-masing.
 3. Buat proyek di **Setelan → Proyek dan anggaran**, lalu centang staf yang boleh mengaksesnya.
-4. Bagikan alamat aplikasi ke tim. Di HP, aplikasi bisa dipasang lewat menu browser **Tambahkan ke layar utama**.
+4. Bagikan alamat aplikasi ke tim, lalu minta mereka memasangnya di HP (lihat bagian berikut).
+
+## Memasang di HP
+
+RABit bisa dipasang seperti aplikasi biasa tanpa Play Store. Setelah dipasang, RABit punya ikon sendiri di layar utama, terbuka layar penuh, dan tetap bisa dibuka saat sinyal hilang. Pembaruan masuk otomatis.
+
+- **Android:** buka alamat aplikasi di Chrome, lalu tekan **Pasang RABit di HP** di halaman masuk. Bisa juga lewat menu **⋮ → Instal aplikasi** (atau **Tambahkan ke layar utama**).
+- **iPhone dan iPad:** buka alamat aplikasi di Safari, tekan tombol **Bagikan**, lalu pilih **Tambahkan ke Layar Utama**. Di iOS terbaru, tombol Bagikan ada di menu **⋯** di samping alamat. Setelah terpasang, masuk sekali lagi di aplikasinya.
+
+Petunjuk yang sama ada di aplikasi: **Setelan → Pasang aplikasi di HP**.
 
 ## Hal yang perlu diketahui
 
